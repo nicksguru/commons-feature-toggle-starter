@@ -57,63 +57,62 @@ Copy-paste-ready boilerplate for the classes of this module, one page per class 
 
 #### `guru.nicks.commons.feature` — core feature-toggle API
 
-| Class | Purpose |
-|---|---|
-| [EnhancedFeature](docs/guru/nicks/commons/feature/EnhancedFeature.md) | Feature enum base interface: annotation-driven metadata readers and an `isActive()` misuse guard |
+| Class                                                                                   | Purpose                                                                                                 |
+|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| [EnhancedFeature](docs/guru/nicks/commons/feature/EnhancedFeature.md)                   | Feature enum base interface: annotation-driven metadata readers and an `isActive()` misuse guard        |
 | [FeatureBeanPostProcessor](docs/guru/nicks/commons/feature/FeatureBeanPostProcessor.md) | ByteBuddy bean wrapper that skips (void) or fails (non-void) method calls while the feature is disabled |
-| [FeatureTester](docs/guru/nicks/commons/feature/FeatureTester.md) | `Predicate<Feature>` for runtime feature checks, with `checkState()` guard methods |
+| [FeatureTester](docs/guru/nicks/commons/feature/FeatureTester.md)                       | `Predicate<Feature>` for runtime feature checks, with `checkState()` guard methods                      |
 
 #### `guru.nicks.commons.feature.annotation` — feature attributes
 
-| Class | Purpose |
-|---|---|
-| [BehaviorIfDisabled](docs/guru/nicks/commons/feature/annotation/BehaviorIfDisabled.md) | Feature attribute documenting app behavior when the feature is disabled |
-| [HowToToggle](docs/guru/nicks/commons/feature/annotation/HowToToggle.md) | Feature attribute describing how to toggle; `toggleableOnline=false` forbids online edits |
-| [Stability](docs/guru/nicks/commons/feature/annotation/Stability.md) | Feature attribute carrying the `FeatureStability` lifecycle status |
+| Class                                                                                  | Purpose                                                                                   |
+|----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| [BehaviorIfDisabled](docs/guru/nicks/commons/feature/annotation/BehaviorIfDisabled.md) | Feature attribute documenting app behavior when the feature is disabled                   |
+| [HowToToggle](docs/guru/nicks/commons/feature/annotation/HowToToggle.md)               | Feature attribute describing how to toggle; `toggleableOnline=false` forbids online edits |
+| [Stability](docs/guru/nicks/commons/feature/annotation/Stability.md)                   | Feature attribute carrying the `FeatureStability` lifecycle status                        |
 
 #### `guru.nicks.commons.feature.config` — auto-configuration
 
-| Class | Purpose |
-|---|---|
-| [CommonsTogglzAutoConfiguration](docs/guru/nicks/commons/feature/config/CommonsTogglzAutoConfiguration.md) | `togglz.enabled=true` (default): `FeatureTester` bean, single-enum `FeatureProvider`, actuator console endpoint |
-| [CommonsTogglzStubAutoConfiguration](docs/guru/nicks/commons/feature/config/CommonsTogglzStubAutoConfiguration.md) | `togglz.enabled=false`: registers an always-false `Predicate<Feature>` so consumers keep working |
+| Class                                                                                                              | Purpose                                                                                                         |
+|--------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| [CommonsTogglzAutoConfiguration](docs/guru/nicks/commons/feature/config/CommonsTogglzAutoConfiguration.md)         | `togglz.enabled=true` (default): `FeatureTester` bean, single-enum `FeatureProvider`, actuator console endpoint |
+| [CommonsTogglzStubAutoConfiguration](docs/guru/nicks/commons/feature/config/CommonsTogglzStubAutoConfiguration.md) | `togglz.enabled=false`: registers an always-false `Predicate<Feature>` so consumers keep working                |
 
 #### `guru.nicks.commons.feature.domain` — DTOs and enums
 
-| Class | Purpose |
-|---|---|
-| [FeatureStability](docs/guru/nicks/commons/feature/domain/FeatureStability.md) | Lifecycle enum (ALPHA/BETA/RC/STABLE) with lowercase JSON representation |
-| [FeatureStateDto](docs/guru/nicks/commons/feature/domain/FeatureStateDto.md) | JSON-serializable DTO for Togglz `FeatureState` with builder and conversions |
-| [NullableFeatureStateWrapper](docs/guru/nicks/commons/feature/domain/NullableFeatureStateWrapper.md) | Null-tolerant `FeatureState` wrapper for caches rejecting null values |
+| Class                                                                                                | Purpose                                                                      |
+|------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| [FeatureStability](docs/guru/nicks/commons/feature/domain/FeatureStability.md)                       | Lifecycle enum (ALPHA/BETA/RC/STABLE) with lowercase JSON representation     |
+| [FeatureStateDto](docs/guru/nicks/commons/feature/domain/FeatureStateDto.md)                         | JSON-serializable DTO for Togglz `FeatureState` with builder and conversions |
+| [NullableFeatureStateWrapper](docs/guru/nicks/commons/feature/domain/NullableFeatureStateWrapper.md) | Null-tolerant `FeatureState` wrapper for caches rejecting null values        |
 
 #### `guru.nicks.commons.feature.exception` — exceptions
 
-| Class | Purpose |
-|---|---|
+| Class                                                                                             | Purpose                                                               |
+|---------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | [FeatureDisabledException](docs/guru/nicks/commons/feature/exception/FeatureDisabledException.md) | Thrown instead of executing feature-guarded code (HTTP 501 semantics) |
 
 #### `guru.nicks.commons.feature.impl` — implementations
 
-| Class | Purpose |
-|---|---|
+| Class                                                                          | Purpose                                                           |
+|--------------------------------------------------------------------------------|-------------------------------------------------------------------|
 | [FeatureTesterImpl](docs/guru/nicks/commons/feature/impl/FeatureTesterImpl.md) | Default `FeatureTester` delegating to the Togglz `FeatureManager` |
 
 #### `guru.nicks.commons.feature.repository` — state repositories
 
-| Class | Purpose |
-|---|---|
-| [CachingFeatureStateRepository](docs/guru/nicks/commons/feature/repository/CachingFeatureStateRepository.md) | `StateRepository` decorator caching states (including nulls) behind pluggable getter/updater |
-| [ListenerFeatureStateRepository](docs/guru/nicks/commons/feature/repository/ListenerFeatureStateRepository.md) | Last-in-chain repository logging every feature state change |
-| [ReadonlyGuardFeatureStateRepository](docs/guru/nicks/commons/feature/repository/ReadonlyGuardFeatureStateRepository.md) | First-in-chain repository forbidding online edits of non-toggleable features |
-| [RedisCachingFeatureStateRepository](docs/guru/nicks/commons/feature/repository/RedisCachingFeatureStateRepository.md) | Redis-backed caching of feature states with TTL and graceful read fallback |
+| Class                                                                                                                    | Purpose                                                                                      |
+|--------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
+| [CachingFeatureStateRepository](docs/guru/nicks/commons/feature/repository/CachingFeatureStateRepository.md)             | `StateRepository` decorator caching states (including nulls) behind pluggable getter/updater |
+| [ListenerFeatureStateRepository](docs/guru/nicks/commons/feature/repository/ListenerFeatureStateRepository.md)           | Last-in-chain repository logging every feature state change                                  |
+| [ReadonlyGuardFeatureStateRepository](docs/guru/nicks/commons/feature/repository/ReadonlyGuardFeatureStateRepository.md) | First-in-chain repository forbidding online edits of non-toggleable features                 |
+| [RedisCachingFeatureStateRepository](docs/guru/nicks/commons/feature/repository/RedisCachingFeatureStateRepository.md)   | Redis-backed caching of feature states with TTL and graceful read fallback                   |
 
 ## AI Tip
 
 Grab a 10% discount on **GLM Coding Plan**.
 
-🚀 Full support for 10+ top coding tools such as Claude Code, Cursor, Cline, Kilo Code, Roo Code, Sweep AI - starting at
-just $3 per month. **[Subscribe now](https://z.ai/subscribe?ic=FQFBJRY7RM)** and take advantage of the limited-time
-offer.
+🚀 Full support for 10+ top coding tools such as Claude Code, Cursor, Cline, Kilo Code, Roo Code.
+**[Subscribe now](https://z.ai/subscribe?ic=FQFBJRY7RM)** and take advantage of the limited-time offer.
 
 ![score](assets/glm47-score.png)
 
